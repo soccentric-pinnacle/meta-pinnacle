@@ -446,3 +446,5 @@ help:
 	@printf "\nBoards:\n"
 	@printf "  frdm-imx93\n"
 	@printf "\n"
+
+.DEFAULT_GOAL := all
