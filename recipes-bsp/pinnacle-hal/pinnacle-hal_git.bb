@@ -1,14 +1,14 @@
 SUMMARY = "Pinnacle Hardware Abstraction Layer"
 DESCRIPTION = "HAL library for the Pinnacle platform (Zynq UltraScale+ MPSoC), \
 providing hardware abstraction interfaces."
-HOMEPAGE = "https://github.com/SiliconCentric/Pinnacle-HAL"
+HOMEPAGE = "https://github.com/soccentric-pinnacle/Pinnacle-HAL"
 LICENSE = "CLOSED"
 # Upstream is a private repo; no LICENSE file is shipped. BitBake requires
 # a LIC_FILES_CHKSUM entry. We point at a stable local file.
 LIC_FILES_CHKSUM = "file://security.md;md5=1606e3c70e7eb33ddfd7fa686c3b5ff0"
 
 SRC_URI = " \
-    git://github.com/SiliconCentric/Pinnacle-HAL.git;protocol=ssh;user=git;branch=develop \
+    git://github.com/soccentric-pinnacle/Pinnacle-HAL.git;protocol=ssh;user=git;branch=master \
     file://security.md \
 "
 SRCREV = "${AUTOREV}"
