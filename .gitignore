@@ -55,3 +55,4 @@ meta/*
 docker/esdk/ssh/
 
 sstate/
+meta/
