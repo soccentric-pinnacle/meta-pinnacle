@@ -8,7 +8,7 @@ LICENSE = "CLOSED"
 LIC_FILES_CHKSUM = "file://security.md;md5=d061edcad6211f99dc405bc49252282d"
 
 SRC_URI = " \
-    git://github.com/soccentric-pinnacle/Pinnacle-HAL.git;protocol=ssh;user=git;branch=master \
+    git://github.com/soccentric-pinnacle/Pinnacle-HAL.git;protocol=https;user=git;branch=master \
     file://security.md \
 "
 SRCREV = "${AUTOREV}"
