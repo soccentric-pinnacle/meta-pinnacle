@@ -131,7 +131,6 @@ ensure-image:
 
 ## Build the Yocto SD card image for BOARD — alias for build
 ## Usage: make image frdm-imx93
-image: build
 
 ## Full chain: Yocto SDK build → stage installer → docker build → deploy
 ##   Step 1  ensure the KAS build container is present
@@ -226,10 +225,16 @@ ensure-esdk-image:
 # -----------------------------------------------------------------------------
 
 ## Build the Yocto image for the selected BOARD (default target)
-build: ensure-image kas-container-script
+## Build the Yocto SD card image for BOARD (full kas/bitbake build)
+image: ensure-image kas-container-script
 	@mkdir -p $(BUILD_DIR) $(DL_DIR) $(SSTATE_DIR)
 	$(KAS_RUN) build $(KAS_CONFIG)
 	@$(MAKE) --no-print-directory deploy-images DEPLOY_TS=$(DEPLOY_TS)
+
+## No-op: this layer is built by its OS repository; use `make image`
+## for a local full Yocto build of this layer.
+build:
+	@echo "meta-pinnacle: nothing to build (Yocto layer, built by the OS repository; 'make image' runs a full build)."
 
 ## Clean sstate for the image recipe then rebuild (use after adding packages)
 rebuild-image: ensure-image kas-container-script
@@ -257,7 +262,7 @@ esdk: ensure-image kas-container-script
 
 ## Build a .swu OTA update package from the latest rootfs.ext4 image
 ## Usage: make swu   or   make swu SWU_VERSION=1.2.3
-swu: build
+swu: image
 	$(eval ROOTFS := $(shell find $(BUILD_DIR)/tmp/deploy/images/$(MACHINE) \
 	    -name "pinnacle-image-$(MACHINE)*.rootfs.ext4" \
 	    -o -name "imx-image-core-$(MACHINE)*.rootfs.ext4" 2>/dev/null \
@@ -417,8 +422,8 @@ help:
 	@printf "    make esdk   frdm-imx93\n"
 	@printf "    make flash  frdm-imx93 DEVICE=/dev/sdb\n"
 	@printf "\nYocto build:\n"
-	@printf "  %-24s %s\n" "image"              "Build Yocto SD card image for BOARD  (alias for build)"
-	@printf "  %-24s %s\n" "build"              "Build Yocto SD card image for BOARD"
+	@printf "  %-24s %s\n" "image"              "Build Yocto SD card image for BOARD (full kas build)"
+	@printf "  %-24s %s\n" "build"              "No-op (layer is built by the OS repo)"
 	@printf "  %-24s %s\n" "rebuild-image"      "cleansstate image recipe, then rebuild"
 	@printf "  %-24s %s\n" "sdk"                "Build cross-toolchain SDK → deploy/sdk/"
 	@printf "  %-24s %s\n" "esdk"               "Build extensible SDK     → deploy/esdk/"
