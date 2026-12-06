@@ -45,7 +45,9 @@ IMAGE_INSTALL:append = " \
 "
 
 # Pinnacle stack — HAL includes A-core (Linux) + M-core (RPMsg/OpenAMP) domains
-IMAGE_INSTALL:append = " pinnacle-hal pinnacle-services"
+# Validation-only software; pinnacle-image-production sets this empty.
+PINNACLE_VALIDATION_PACKAGES ?= "pinnacle-client"
+IMAGE_INSTALL:append = " pinnacle-hal ${PINNACLE_VALIDATION_PACKAGES} pinnacle-services"
 
 # Target debugging and profiling
 IMAGE_FEATURES += "tools-debug"
