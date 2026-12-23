@@ -4,7 +4,7 @@ MQTT client/broker (mosquitto), NTP-based time synchronisation (chrony), \
 and HTTP transport (curl). Not installed by default (see pinnacle-image.bb); \
 add packagegroup-pinnacle-cloud to IMAGE_INSTALL for deployments that need \
 cloud/telemetry connectivity."
-HOMEPAGE = "https://github.com/SiliconCentric/Pinnacle-OS"
+HOMEPAGE = "https://github.com/soccentric-pinnacle/Pinnacle-OS"
 LICENSE = "AGPL-3.0-only"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/AGPL-3.0-only;md5=73f1eb20517c55bf9493b7dd6e480788"
 

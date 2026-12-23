@@ -6,7 +6,7 @@
 # sysboot to load extlinux.conf, which points root= at the active slot's
 # PARTUUID.
 #
-# Bootcount flow (same scheme as the other SiliconCentric platforms):
+# Bootcount flow (same scheme as the other SOCCENTRIC platforms):
 #   1. First boot: uboot.env absent on p1 -> saveenv canonical defaults
 #      (bootlimit=3, altbootcmd toggles upgrade_available and zeroes
 #      bootcount, upgrade_available=0, bootcount=0).

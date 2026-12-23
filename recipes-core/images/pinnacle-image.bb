@@ -1,7 +1,7 @@
 SUMMARY = "Pinnacle OS — production image for NXP i.MX 8M/9"
 DESCRIPTION = "Full image with A/B OTA, gRPC/Protobuf, Pinnacle-HAL (A-core \
 + M-core RPMsg/OpenAMP), hardware interface tooling, and connectivity."
-HOMEPAGE = "https://github.com/SiliconCentric/Pinnacle-OS"
+HOMEPAGE = "https://github.com/soccentric-pinnacle/Pinnacle-OS"
 LICENSE = "AGPL-3.0-only"
 
 # Base on core-image-full-cmdline (provides bash, sshd-openssh,
