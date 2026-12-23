@@ -2,10 +2,10 @@ SUMMARY = "Pinnacle Hardware Abstraction Layer"
 DESCRIPTION = "HAL library for the Pinnacle platform (Zynq UltraScale+ MPSoC), \
 providing hardware abstraction interfaces."
 HOMEPAGE = "https://github.com/soccentric-pinnacle/Pinnacle-HAL"
-LICENSE = "CLOSED"
-# Upstream is a private repo; no LICENSE file is shipped. BitBake requires
+LICENSE = "AGPL-3.0-only"
+# Upstream is AGPL-3.0-only; BitBake uses the common AGPL license text and requires
 # a LIC_FILES_CHKSUM entry. We point at a stable local file.
-LIC_FILES_CHKSUM = "file://security.md;md5=d061edcad6211f99dc405bc49252282d"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/AGPL-3.0-only;md5=73f1eb20517c55bf9493b7dd6e480788"
 
 SRC_URI = " \
     git://github.com/soccentric-pinnacle/Pinnacle-HAL.git;protocol=https;user=git;branch=master \

@@ -1,6 +1,6 @@
 SUMMARY = "Pinnacle OS production image"
 DESCRIPTION = "Pinnacle platform base with HAL, WebConfig and Instrumentation (where the board supports it). No validation client."
-LICENSE = "MIT"
+LICENSE = "AGPL-3.0-only"
 
 PINNACLE_VALIDATION_PACKAGES = ""
 
