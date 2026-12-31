@@ -453,3 +453,17 @@ help:
 	@printf "\n"
 
 .DEFAULT_GOAL := all
+
+# Standard fleet targets: every repository exposes setup/build/test/lint.
+
+.PHONY: setup
+setup:
+	@echo "meta-pinnacle: not applicable: this repository has no setup step."
+
+.PHONY: test
+test:
+	@echo "meta-pinnacle: not applicable: this repository has no test step."
+
+.PHONY: lint
+lint:
+	@echo "meta-pinnacle: not applicable: this repository has no lint step."
